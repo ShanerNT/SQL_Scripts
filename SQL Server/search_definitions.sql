@@ -57,3 +57,10 @@ FROM (
            j.name COLLATE DATABASE_DEFAULT,
            (N'JOB_STEP: ' + s.step_name) COLLATE DATABASE_DEFAULT,
            s.subsystem COLLATE DATABASE_DEFAULT,
+           NULL, NULL,
+           s.command COLLATE DATABASE_DEFAULT
+    FROM msdb.dbo.sysjobsteps s
+    JOIN msdb.dbo.sysjobs j ON j.job_id = s.job_id
+    WHERE s.command LIKE N'%' + @SearchText + N'%'
+) AS results
+ORDER BY match_location, schema_name, object_name;
